@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { API_URL } from '../config';
 
 const Tracking = () => {
   const [id, setId] = useState('');
@@ -11,7 +12,8 @@ const Tracking = () => {
     setShipment(null);
 
     try {
-      const response = await fetch(`https://smart-shipment-tracking-aj5k.onrender.com/api/track/${id}`);
+      // const response = await fetch(`https://smart-shipment-tracking-aj5k.onrender.com/api/track/${id}`);
+      const response = await fetch(`${API_URL}/api/track/${id}`);
       const data = await response.json();
 
       if (response.ok) {
